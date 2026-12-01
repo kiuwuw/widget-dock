@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Dock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="edge-right is-collapsed">
+  <!-- Slim Edge Handle (always visible at screen edge when collapsed) -->
+  <div id="edge-handle" class="edge-handle" title="Widget Dock — Arahkan kursor untuk buka">
+    <div class="handle-tab">
+      <svg class="shortcut-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.6" fill="#38BDF8" />
+        <rect x="9" y="1.5" width="5.5" height="5.5" rx="1.6" fill="#1DB954" />
+        <rect x="1.5" y="9" width="5.5" height="5.5" rx="1.6" fill="#F59E0B" />
+        <rect x="9" y="9" width="5.5" height="5.5" rx="1.6" fill="#A855F7" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Expanded Soundboard Panel -->
+  <div id="dock-panel" class="dock-panel" aria-hidden="true">
+    <header class="dock-header">
+      <div class="header-title">
+        <svg class="header-logo" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="6" height="6" rx="1.8" fill="#38BDF8" />
+          <rect x="9" y="1" width="6" height="6" rx="1.8" fill="#1DB954" />
+          <rect x="1" y="9" width="6" height="6" rx="1.8" fill="#F59E0B" />
+          <rect x="9" y="9" width="6" height="6" rx="1.8" fill="#A855F7" />
+        </svg>
+        <span>Projekan Ai</span>
+        <span id="active-badge" class="active-badge hidden">0 aktif</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-add" class="icon-btn" title="Tambah Shortcut (.exe)">+</button>
+        <button id="btn-rescan" class="icon-btn" title="Scan Ulang Folder">↻</button>
+        <button id="btn-settings" class="icon-btn" title="Pengaturan">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Soundboard Grid -->
+    <main id="grid-view" class="grid-view">
+      <div id="soundboard-grid" class="soundboard-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        Belum ada widget `.exe` ditemukan di folder project.
+      </div>
+    </main>
+
+    <!-- Inline Settings View -->
+    <section id="settings-view" class="sub-view hidden">
+      <div class="sub-header">
+        <span>Pengaturan Dock</span>
+        <button id="btn-close-settings" class="text-btn">Tutup</button>
+      </div>
+      <div class="setting-row">
+        <span>Posisi Layar</span>
+        <div class="segmented">
+          <button id="edge-left" class="seg-btn">Kiri</button>
+          <button id="edge-right" class="seg-btn">Kanan</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Auto-Start Windows</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-autostart" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-info">
+        <div class="info-label">Folder Auto-Scan:</div>
+        <div id="projects-dir-label" class="info-path">D:\Projekan Ai</div>
+      </div>
+      <button id="btn-unhide-all" class="secondary-btn hidden">
+        Tampilkan Shortcut Tersembunyi (<span id="hidden-count">0</span>)
+      </button>
+    </section>
+
+    <!-- Inline Add / Edit Modal -->
+    <section id="editor-view" class="sub-view hidden">
+      <div class="sub-header">
+        <span id="editor-title">Tambah Shortcut</span>
+        <button id="btn-cancel-editor" class="text-btn">Batal</button>
+      </div>
+      <div class="form-group" id="exe-picker-group">
+        <label>File Aplikasi (.exe)</label>
+        <div class="exe-row">
+          <input type="text" id="input-exe" placeholder="Pilih file .exe..." readonly />
+          <button id="btn-browse-exe" class="secondary-btn compact">Pilih</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group icon-col">
+          <label>Ikon</label>
+          <input type="text" id="input-icon" placeholder="🚀" maxlength="4" />
+        </div>
+        <div class="form-group name-col">
+          <label>Nama Shortcut</label>
+          <input type="text" id="input-name" placeholder="Nama widget" maxlength="24" />
+        </div>
+      </div>
+      <button id="btn-save-editor" class="primary-btn">Simpan</button>
+    </section>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu hidden">
+      <button data-action="launch">Buka / Fokus</button>
+      <button data-action="kill" class="danger hidden">Tutup Proses</button>
+      <button data-action="pin">Pin ke Atas</button>
+      <button data-action="edit">Ubah Nama & Ikon</button>
+      <button data-action="folder">Buka Folder</button>
+      <button data-action="hide" class="danger">Sembunyikan</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
